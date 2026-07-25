@@ -2,8 +2,8 @@
 
 Static marketing website for **ardeontechnologies.com** — a technology solutions provider
 delivering **infrastructure**, **security**, **data**, and **software solutions** across
-healthcare, banking, financial services, insurance, logistics, retail, manufacturing, telecom,
-energy, public sector, education, and travel.
+healthcare and life sciences, logistics and supply chain, retail and e-commerce, the public sector,
+education, and travel and hospitality.
 
 Tagline: *Innovate. Integrate. Impact.*
 
@@ -24,10 +24,10 @@ matching `<option>` to the correct `<optgroup>` in the `contact.html` form.
 
 ## Pages
 
-- `index.html` — Home (hero, three pillars, industries strip, infrastructure-as-code, stats, compliance badges, tech stack, process, open source, insights)
-- `services.html` — Full catalogue grouped by the three pillars + engagement models
+- `index.html` — Home (hero, four pillars, industries strip, infrastructure-as-code, stats, compliance badges, tech stack, process, open source, insights)
+- `services.html` — Full catalogue grouped by the four pillars + engagement models
 - `solutions.html` — Packaged solutions (cloud/infra, security, data platform, applications, applied AI) + cross-industry automation use cases
-- `industries.html` — 12 sectors served + what stays constant across them
+- `industries.html` — 6 sectors served + what stays constant across them
 - `about.html` — Company story, capabilities, values, numbers
 - `contact.html` — Contact form (industry + service area), address, map, FAQ
 
@@ -38,7 +38,7 @@ matching `<option>` to the correct `<optgroup>` in the `contact.html` form.
 
 Components worth knowing:
 
-- `.pillar` / `.pillar-items` / `.pillar-item` — the three-pillar cards on the home page
+- `.pillar` / `.pillar-items` / `.pillar-item` — the four pillar cards on the home page
 - `.ind-grid` / `.ind-card` — the industry cards (icon + description + pills), no images required
 - `.card` / `.icard` / `.insight-card` — generic content cards
 - Theme is driven by CSS custom properties in `:root` (`--primary`, `--navy`, `--grad-brand`, …), so colours change in one place
@@ -88,10 +88,11 @@ when content changes materially.
 - Section imagery is loaded from the Unsplash CDN; swap for owned/licensed assets before launch
   if preferred. Industry cards use inline SVG icons instead of photos, so they never depend on
   an external image host.
-- Compliance claims in the footer and badge strips (ISO 27001, SOC 2, PCI DSS, HIPAA, GDPR) are
-  worded as *aligned / aware / readiness* rather than *certified*. Do not upgrade that wording to
-  "certified" unless the certification actually exists.
-- Statistics in the `.stats` blocks (15+ years, 12+ industries, 99.9%, 24/7) are marketing
+- Compliance claims in the footer and badge strips (ISO 27001, SOC 2, PCI DSS, HIPAA, GDPR and
+  India's DPDP Act 2023) are worded as *aligned / aware / readiness* rather than *certified*. Do not
+  upgrade that wording to "certified" unless the certification actually exists — DPDP in particular
+  has no certification scheme, so "DPDP-certified" would be meaningless as well as untrue.
+- Statistics in the `.stats` blocks (15+ years, 6 industries, 99.9%, 24/7) are marketing
   figures carried over from the previous version of the site — confirm they are accurate before
   launch.
 - Address: KGS, 16th E Cross, 1st Main, Pai Layout, Mahadevapura, Bengaluru, Karnataka 560016, India.
