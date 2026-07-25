@@ -69,22 +69,20 @@ when content changes materially.
   query parameter is Microsoft's, kept as published. All links carry `target="_blank" rel="noopener"`.
   To change the address, search for `discovery1@ardeontechnologies.com` across the HTML — note the
   mailbox is `discovery1`, not `discovery`.
-- **The contact form has no backend.** On submit, the handler in `assets/js/main.js` composes the
-  enquiry and offers four routes to send it: Gmail web compose, Outlook web compose, `mailto:` for a
-  desktop client, and copy-to-clipboard. It deliberately does *not* auto-navigate — an earlier
-  version set `window.location.href` to a `mailto:` link, which does nothing at all and gives no
-  error when the browser has no registered mail handler.
-- Consequence to keep in mind: **nothing is captured unless the visitor presses send in whichever
-  app they picked.** You have no record of anyone who composes and abandons. A form service
-  (Formspree, Web3Forms, FormSubmit) or a serverless endpoint is the real fix — add a `fetch` to
-  the endpoint inside the submit handler; the composed body is already built by `bodyOf()`.
-- URL ceilings differ per target (`MAX_URL` 1900 for `mailto:`, `MAX_WEB_URL` 7000 for webmail), so
-  `fit()` binary-searches the cut point for each rather than estimating: one character can
-  percent-encode to nine. Over-long messages are truncated *visibly* with a marker instead of being
-  silently dropped. `safeSlice` trims a trailing lone surrogate before encoding — without it,
-  `encodeURIComponent` throws and the form breaks entirely for any message containing an emoji.
-- The clipboard button uses `navigator.clipboard` and falls back to revealing and selecting the
-  `#send-plain` textarea when that API is unavailable (non-HTTPS) or the permission is refused.
+- **The contact form has no backend.** On submit, the handler in `assets/js/main.js` builds a
+  pre-filled `mailto:` to `info@ardeontechnologies.com` and navigates to it, opening the visitor's
+  own mail client. Nothing is sent until they press send there.
+- Known limitation, accepted deliberately: a browser with no registered mail handler **ignores the
+  navigation silently** — no error, nothing opens. The confirmation panel therefore always shows the
+  address and the booking link as a way through, and the form is not reset so the typed message
+  survives. Booking is the primary call to action for this reason. A form service (Formspree,
+  Web3Forms, FormSubmit) or a serverless endpoint remains the real fix — replace the
+  `window.location.href` line with a `fetch`; the body is already built by `bodyOf()`.
+- Mail clients drop over-long `mailto:` URLs, so `fitMailto()` caps the URL at `MAX_URL` (1900) and
+  truncates the message *visibly* with a marker rather than losing text. The cut point is
+  binary-searched because one character can percent-encode to nine, and `safeSlice` trims a trailing
+  lone surrogate first — without it `encodeURIComponent` throws and the form breaks entirely for any
+  message containing an emoji.
 - Section imagery is loaded from the Unsplash CDN; swap for owned/licensed assets before launch
   if preferred. Industry cards use inline SVG icons instead of photos, so they never depend on
   an external image host.
