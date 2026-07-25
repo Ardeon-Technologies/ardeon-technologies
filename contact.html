@@ -92,7 +92,21 @@
       </div>
 
       <div class="form-card reveal">
-        <div class="form-success">Your email app should now open with these details ready to send — press send and we'll be in touch shortly. If nothing opened, email us directly at <a href="mailto:info@ardeontechnologies.com" style="color:var(--primary)">info@ardeontechnologies.com</a>.</div>
+        <div class="form-success">
+          <b>Your message is ready to send.</b>
+          <p>Pick whichever you use — your details are already filled in. Nothing reaches us until you press send.</p>
+          <div class="send-actions">
+            <a id="send-gmail" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+              Open in Gmail
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a id="send-outlook" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Open in Outlook</a>
+            <a id="send-mailto" class="btn btn-ghost" href="#">Use my mail app</a>
+            <button id="send-copy" type="button" class="btn btn-ghost">Copy details</button>
+          </div>
+          <p class="send-fallback">Or email us directly at <a href="mailto:info@ardeontechnologies.com">info@ardeontechnologies.com</a> — paste the copied details in.</p>
+          <textarea id="send-plain" readonly aria-label="Your message details"></textarea>
+        </div>
         <form id="contact-form" novalidate>
           <div class="field">
             <label for="name">Full name</label>

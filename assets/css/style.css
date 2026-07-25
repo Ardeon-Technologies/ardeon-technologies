@@ -418,9 +418,33 @@ body::after {
 .field textarea { resize: vertical; min-height: 130px; }
 .form-note { font-size: 0.82rem; color: var(--text-dim); margin-top: 8px; }
 .form-success {
-  display: none; padding: 14px 16px; border-radius: 11px; margin-bottom: 18px;
+  display: none; padding: 18px 18px 16px; border-radius: 11px; margin-bottom: 18px;
   background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); color: var(--success);
   font-size: 0.92rem;
+}
+.form-success b { display: block; font-size: 1.02rem; margin-bottom: 4px; }
+.form-success p { margin: 0 0 14px; color: var(--text-muted); }
+.form-success .send-actions {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+}
+.form-success .send-actions .btn {
+  padding: 11px 18px; font-size: 0.88rem; border-radius: 100px;
+}
+.form-success .send-actions .btn svg { width: 15px; height: 15px; }
+.form-success .send-fallback { margin: 0; font-size: 0.86rem; }
+.form-success .send-fallback a { color: var(--primary); font-weight: 600; }
+/* revealed only when the clipboard API is unavailable or refused */
+.form-success #send-plain {
+  display: none; width: 100%; margin-top: 12px; min-height: 132px;
+  padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--text); font-family: inherit; font-size: 0.84rem; line-height: 1.6;
+  resize: vertical;
+}
+.form-success #send-plain.shown { display: block; }
+@media (max-width: 620px) {
+  .form-success .send-actions { flex-direction: column; align-items: stretch; }
+  .form-success .send-actions .btn { justify-content: center; }
 }
 
 

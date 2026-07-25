@@ -61,17 +61,22 @@ when content changes materially.
 
 ## Notes
 
-- The contact form submits via `mailto:` — the handler in `assets/js/main.js` builds a pre-filled
-  email to `info@ardeontechnologies.com` and opens the visitor's mail client. Nothing is sent
-  server-side, so **nothing is captured if the visitor never presses send in their mail app**, and
-  visitors without a configured mail client cannot use the form at all. Upgrading to a form service
-  (Formspree, Web3Forms) or a serverless function is the recommended next step; replace the
-  `window.location.href = href` line with a `fetch` to the endpoint.
-- Mail clients drop over-long `mailto:` URLs, so the handler caps the URL at 1900 characters and
-  visibly truncates the message with a `[Message truncated...]` marker rather than silently losing
-  text. The cut point is found by binary search because one character can percent-encode to nine,
-  and `safeSlice` avoids cutting a surrogate pair in half (`encodeURIComponent` throws on a lone
-  surrogate, which would otherwise break the form for any message containing an emoji).
+- **The contact form has no backend.** On submit, the handler in `assets/js/main.js` composes the
+  enquiry and offers four routes to send it: Gmail web compose, Outlook web compose, `mailto:` for a
+  desktop client, and copy-to-clipboard. It deliberately does *not* auto-navigate — an earlier
+  version set `window.location.href` to a `mailto:` link, which does nothing at all and gives no
+  error when the browser has no registered mail handler.
+- Consequence to keep in mind: **nothing is captured unless the visitor presses send in whichever
+  app they picked.** You have no record of anyone who composes and abandons. A form service
+  (Formspree, Web3Forms, FormSubmit) or a serverless endpoint is the real fix — add a `fetch` to
+  the endpoint inside the submit handler; the composed body is already built by `bodyOf()`.
+- URL ceilings differ per target (`MAX_URL` 1900 for `mailto:`, `MAX_WEB_URL` 7000 for webmail), so
+  `fit()` binary-searches the cut point for each rather than estimating: one character can
+  percent-encode to nine. Over-long messages are truncated *visibly* with a marker instead of being
+  silently dropped. `safeSlice` trims a trailing lone surrogate before encoding — without it,
+  `encodeURIComponent` throws and the form breaks entirely for any message containing an emoji.
+- The clipboard button uses `navigator.clipboard` and falls back to revealing and selecting the
+  `#send-plain` textarea when that API is unavailable (non-HTTPS) or the permission is refused.
 - Section imagery is loaded from the Unsplash CDN; swap for owned/licensed assets before launch
   if preferred. Industry cards use inline SVG icons instead of photos, so they never depend on
   an external image host.

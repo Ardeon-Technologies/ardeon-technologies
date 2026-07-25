@@ -42,7 +42,8 @@
   var form = document.querySelector("#contact-form");
   if (form) {
     var MAILTO = "info@ardeontechnologies.com";
-    var MAX_URL = 1900;
+    var MAX_URL = 1900;      // mail clients drop longer mailto: links
+    var MAX_WEB_URL = 7000;  // webmail compose tolerates far more
 
     var val = function (id) {
       var el = form.querySelector("#" + id);
@@ -58,22 +59,60 @@
       return out;
     };
 
-    var buildHref = function (message) {
+    var subjectOf = function () {
       var interest = val("interest");
-      var body = [
+      return interest ? "Website enquiry - " + interest : "Website enquiry";
+    };
+
+    var bodyOf = function (message) {
+      return [
         "Name: " + val("name"),
         "Work email: " + val("email"),
         "Organisation: " + (val("company") || "-"),
         "Industry: " + (val("industry") || "-"),
-        "Area of interest: " + (interest || "-"),
+        "Area of interest: " + (val("interest") || "-"),
         "",
         "Project details:",
         message
       ].join("\r\n");
+    };
 
+    // Every target has its own URL ceiling, and one character can
+    // percent-encode to nine, so search for the cut point per target rather
+    // than estimating it. Truncation is marked so the sender can see it.
+    var fit = function (make, message, limit) {
+      var url = make(message);
+      if (url.length <= limit) { return url; }
+      var marker = "\r\n\r\n[Message truncated - please paste the remainder here.]";
+      var lo = 0, hi = message.length, fitted = "";
+      while (lo <= hi) {
+        var mid = Math.floor((lo + hi) / 2);
+        var candidate = make(safeSlice(message, mid) + marker);
+        if (candidate.length <= limit) { fitted = candidate; lo = mid + 1; }
+        else { hi = mid - 1; }
+      }
+      return fitted || make(marker);
+    };
+
+    var mailtoUrl = function (m) {
       return "mailto:" + MAILTO +
-        "?subject=" + encodeURIComponent(interest ? "Website enquiry - " + interest : "Website enquiry") +
-        "&body=" + encodeURIComponent(body);
+        "?subject=" + encodeURIComponent(subjectOf()) +
+        "&body=" + encodeURIComponent(bodyOf(m));
+    };
+    var gmailUrl = function (m) {
+      return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(MAILTO) +
+        "&su=" + encodeURIComponent(subjectOf()) +
+        "&body=" + encodeURIComponent(bodyOf(m));
+    };
+    var outlookUrl = function (m) {
+      return "https://outlook.office.com/mail/deeplink/compose?to=" + encodeURIComponent(MAILTO) +
+        "&subject=" + encodeURIComponent(subjectOf()) +
+        "&body=" + encodeURIComponent(bodyOf(m));
+    };
+
+    var setHref = function (id, url) {
+      var el = document.querySelector(id);
+      if (el) { el.setAttribute("href", url); }
     };
 
     form.addEventListener("submit", function (e) {
@@ -83,22 +122,40 @@
       if (typeof form.reportValidity === "function" && !form.reportValidity()) { return; }
 
       var message = val("message");
-      var href = buildHref(message);
+      var plain = "To: " + MAILTO + "\r\nSubject: " + subjectOf() + "\r\n\r\n" + bodyOf(message);
 
-      // Long bodies silently fail in some mail clients, so trim visibly rather
-      // than quietly and let the sender paste the rest. One character can
-      // percent-encode to nine, so search for the cut point instead of
-      // estimating it.
-      if (href.length > MAX_URL) {
-        var marker = "\r\n\r\n[Message truncated - please paste the remainder here.]";
-        var lo = 0, hi = message.length, fitted = "";
-        while (lo <= hi) {
-          var mid = Math.floor((lo + hi) / 2);
-          var candidate = buildHref(safeSlice(message, mid) + marker);
-          if (candidate.length <= MAX_URL) { fitted = candidate; lo = mid + 1; }
-          else { hi = mid - 1; }
-        }
-        href = fitted || buildHref(marker);
+      setHref("#send-mailto", fit(mailtoUrl, message, MAX_URL));
+      setHref("#send-gmail", fit(gmailUrl, message, MAX_WEB_URL));
+      setHref("#send-outlook", fit(outlookUrl, message, MAX_WEB_URL));
+
+      var plainBox = document.querySelector("#send-plain");
+      if (plainBox) { plainBox.value = plain; }
+
+      var copyBtn = document.querySelector("#send-copy");
+      if (copyBtn && !copyBtn.dataset.wired) {
+        copyBtn.dataset.wired = "1";
+        copyBtn.addEventListener("click", function () {
+          var done = function () {
+            copyBtn.textContent = "Copied";
+            setTimeout(function () { copyBtn.textContent = "Copy details"; }, 2500);
+          };
+          var manual = function () {
+            // Clipboard API needs a secure context and permission; fall back to
+            // selecting the text so the visitor can copy it themselves.
+            if (plainBox) {
+              plainBox.classList.add("shown");
+              plainBox.focus();
+              plainBox.select();
+            }
+            copyBtn.textContent = "Press Ctrl+C";
+            setTimeout(function () { copyBtn.textContent = "Copy details"; }, 3000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(plainBox ? plainBox.value : plain).then(done, manual);
+          } else {
+            manual();
+          }
+        });
       }
 
       var success = document.querySelector(".form-success");
@@ -107,9 +164,8 @@
         success.scrollIntoView({ behavior: "smooth", block: "center" });
       }
 
-      // Deliberately not resetting the form: if no mail client is configured
-      // nothing visible happens, and wiping the fields would lose the message.
-      window.location.href = href;
+      // Deliberately not resetting the form, and deliberately not navigating:
+      // a mailto that silently does nothing is worse than an explicit choice.
     });
   }
 
