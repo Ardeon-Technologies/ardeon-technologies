@@ -61,6 +61,14 @@ when content changes materially.
 
 ## Notes
 
+- **Microsoft Bookings is the primary call to action.** The discovery-call link
+  (`outlook.office365.com/owa/calendar/discovery@ardeontechnologies.com/bookings/`) appears as the
+  primary button in every CTA band, in the home hero, in a dedicated band above the contact form, in
+  the contact details column, and in every footer — 15 places. It redirects via
+  `outlook.office365.com/book/…` to `bookings.cloud.microsoft/book/…`; use the `/owa/calendar/` form
+  as published by Bookings and let the browser follow the redirects. All links carry
+  `target="_blank" rel="noopener"`. To change the address, search for `discovery@ardeontechnologies.com`
+  across the HTML.
 - **The contact form has no backend.** On submit, the handler in `assets/js/main.js` composes the
   enquiry and offers four routes to send it: Gmail web compose, Outlook web compose, `mailto:` for a
   desktop client, and copy-to-clipboard. It deliberately does *not* auto-navigate — an earlier
