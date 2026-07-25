@@ -1,1 +1,75 @@
+# Ardeon Technologies — Website
 
+Static marketing website for **ardeontechnologies.com** — a technology solutions provider
+delivering **infrastructure**, **security**, **data**, and **software solutions** across
+healthcare, banking, financial services, insurance, logistics, retail, manufacturing, telecom,
+energy, public sector, education, and travel.
+
+Tagline: *Innovate. Integrate. Impact.*
+
+## Positioning
+
+The site is organised around four connected practices. Keep this structure when editing —
+the home page, service catalogue, about page, and contact form all mirror it:
+
+| Pillar | Covers |
+| --- | --- |
+| **01 Infrastructure** | Setup & migration, cloud & DevOps, managed operations, network, virtualization/on-prem, SRE & observability |
+| **02 Security** | Zero-trust architecture, IAM, threat detection, vulnerability management, data protection, compliance & audit readiness |
+| **03 Data** | Data engineering & ETL, platforms & warehousing, integration & migration, governance & quality, BI & self-service, AI/ML & agents |
+| **04 Software Solutions** | Custom applications, system integration, modernisation & legacy migration, QA & test automation, open source |
+
+23 services total. When adding one, put it in the pillar section in `services.html`, and add a
+matching `<option>` to the correct `<optgroup>` in the `contact.html` form.
+
+## Pages
+
+- `index.html` — Home (hero, three pillars, industries strip, infrastructure-as-code, stats, compliance badges, tech stack, process, open source, insights)
+- `services.html` — Full catalogue grouped by the three pillars + engagement models
+- `solutions.html` — Packaged solutions (cloud/infra, security, data platform, applications, applied AI) + cross-industry automation use cases
+- `industries.html` — 12 sectors served + what stays constant across them
+- `about.html` — Company story, capabilities, values, numbers
+- `contact.html` — Contact form (industry + service area), address, map, FAQ
+
+## Assets
+
+- `assets/css/style.css` — Design system and all styles
+- `assets/js/main.js` — Nav, scroll reveals, FAQ accordion, form handler
+
+Components worth knowing:
+
+- `.pillar` / `.pillar-items` / `.pillar-item` — the three-pillar cards on the home page
+- `.ind-grid` / `.ind-card` — the industry cards (icon + description + pills), no images required
+- `.card` / `.icard` / `.insight-card` — generic content cards
+- Theme is driven by CSS custom properties in `:root` (`--primary`, `--navy`, `--grad-brand`, …), so colours change in one place
+
+## Run locally
+
+Any static server works, e.g.:
+
+```
+python -m http.server 8080
+```
+
+Then open http://localhost:8080
+
+## Deploy
+
+Upload the folder to any static host (Netlify, Vercel, S3 + CloudFront, GitHub Pages, Nginx)
+and point `ardeontechnologies.com` at it. Remember to refresh `sitemap.xml` `lastmod` dates
+when content changes materially.
+
+## Notes
+
+- The contact form is a front-end demo (shows a success message). Wire the `submit` handler in
+  `assets/js/main.js` to a backend, form service, or email API for production.
+- Section imagery is loaded from the Unsplash CDN; swap for owned/licensed assets before launch
+  if preferred. Industry cards use inline SVG icons instead of photos, so they never depend on
+  an external image host.
+- Compliance claims in the footer and badge strips (ISO 27001, SOC 2, PCI DSS, HIPAA, GDPR) are
+  worded as *aligned / aware / readiness* rather than *certified*. Do not upgrade that wording to
+  "certified" unless the certification actually exists.
+- Statistics in the `.stats` blocks (15+ years, 12+ industries, 99.9%, 24/7) are marketing
+  figures carried over from the previous version of the site — confirm they are accurate before
+  launch.
+- Address: KGS, 16th E Cross, 1st Main, Pai Layout, Mahadevapura, Bengaluru, Karnataka 560016, India.
